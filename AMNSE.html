@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mutya of Section E</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("sectione.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.stats {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+#story {
+    margin: 20px 0;
+    font-size: 18px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border: none;
+    background: #ff4da6;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #ff1a8c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+<div id="game">
+
+<h1>Mutya of Section E</h1>
+
+<div class="stats">
+Popularity: <span id="pop">0</span> |
+Romance: <span id="rom">0</span> |
+Reputation: <span id="rep">0</span>
+</div>
+
+<p id="story">
+You enter Section E for the first time. Everyone is staring at you.
+</p>
+
+<div id="choices">
+<button onclick="scene1a()">Smile confidently</button>
+<button onclick="scene1b()">Ignore them and sit down</button>
+<button onclick="scene1c()">Make a bold joke</button>
+</div>
+
+</div>
+</div>
+
+<script>
+let popularity = 0;
+let romance = 0;
+let reputation = 0;
+
+function updateStats() {
+    pop.innerText = popularity;
+    rom.innerText = romance;
+    rep.innerText = reputation;
+}
+
+/* -------- SCENE 1 -------- */
+
+function scene1a() {
+    popularity += 2;
+    reputation += 1;
+    updateStats();
+    scene2();
+}
+
+function scene1b() {
+    reputation += 2;
+    updateStats();
+    scene2();
+}
+
+function scene1c() {
+    popularity += 3;
+    reputation -= 1;
+    updateStats();
+    scene2();
+}
+
+/* -------- SCENE 2 -------- */
+
+function scene2() {
+    story.innerText = "During lunch break, a group invites you to sit with them.";
+    choices.innerHTML = `
+        <button onclick="scene2a()">Sit confidently</button>
+        <button onclick="scene2b()">Act shy</button>
+        <button onclick="scene2c()">Decline politely</button>
+    `;
+}
+
+function scene2a() {
+    popularity += 2;
+    romance += 1;
+    updateStats();
+    scene3();
+}
+
+function scene2b() {
+    romance += 2;
+    updateStats();
+    scene3();
+}
+
+function scene2c() {
+    reputation += 1;
+    updateStats();
+    scene3();
+}
+
+/* -------- SCENE 3 -------- */
+
+function scene3() {
+    story.innerText = "The class president, named Keifer talks to you during school.";
+    choices.innerHTML = `
+        <button onclick="scene3a()">Flirt playfully</button>
+        <button onclick="scene3b()">Talk seriously</button>
+        <button onclick="scene3c()">Walk away</button>
+    `;
+}
+
+function scene3a() {
+    romance += 3;
+    popularity += 1;
+    updateStats();
+    scene4();
+}
+
+function scene3b() {
+    reputation += 3;
+    updateStats();
+    scene4();
+}
+
+function scene3c() {
+    popularity -= 1;
+    updateStats();
+    scene4();
+}
+
+/* -------- SCENE 4 -------- */
+
+function scene4() {
+    story.innerText = "Rumors start spreading about you in Section E.";
+    choices.innerHTML = `
+        <button onclick="scene4a()">Confront the rumors</button>
+        <button onclick="scene4b()">Ignore everything</button>
+        <button onclick="scene4c()">Turn it into a joke</button>
+    `;
+}
+
+function scene4a() {
+    reputation += 3;
+    updateStats();
+    ending();
+}
+
+function scene4b() {
+    popularity -= 1;
+    updateStats();
+    ending();
+}
+
+function scene4c() {
+    popularity += 2;
+    romance += 1;
+    updateStats();
+    ending();
+}
+
+/* -------- ENDING -------- */
+
+function ending() {
+    let result = "";
+
+    if (romance >= 6) {
+        result = "💖 LEGENDARY ENDING: You became the true Mutya and found true love!";
+    } 
+    else if (popularity >= 6) {
+        result = "👑 POPULARITY ENDING: You ruled Section E like a queen!";
+    } 
+    else if (reputation >= 6) {
+        result = "🎓 RESPECT ENDING: Everyone respects and admires you!";
+    } 
+    else {
+        result = "😢 QUIET ENDING: You stayed unnoticed in Section E...";
+    }
+
+    story.innerText = result;
+    choices.innerHTML = `<button onclick="location.reload()">Play Again</button>`;
+}
+</script>
+
+</body>
+</html>
